@@ -481,8 +481,7 @@ footer h2{font-family:Anton,sans-serif;text-transform:uppercase;font-weight:400}
 #stories{height:auto!important;min-height:0;overflow:visible;padding:56px var(--pad) 72px}
 #stories .chead{position:static;margin-bottom:28px}
 .folders{display:flex;flex-wrap:wrap;gap:34px 22px;align-items:flex-start}
-.folders::after{content:"";flex-grow:999}
-.folder{display:flex;flex-direction:column;gap:10px;text-align:left;color:#F7F3EA;flex:calc(var(--r) * 100) 1 calc(var(--r) * var(--fh));max-width:calc(var(--r) * var(--fh) * 1.7)}
+.folder{display:flex;flex-direction:column;gap:10px;text-align:left;color:#F7F3EA;flex:calc(var(--r) * 100) 1 calc(var(--r) * var(--fh))}
 .folder{--fh:240px}
 .fimg{display:block;width:100%;aspect-ratio:var(--r);overflow:hidden;background:#24201E}
 .fimg img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease,filter .5s}
@@ -513,6 +512,29 @@ footer h2{font-family:Anton,sans-serif;text-transform:uppercase;font-weight:400}
 .reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .reel .rl{position:absolute;left:10px;bottom:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.5);padding:4px 8px;border-radius:99px}
 @media (max-width:760px){.ytg{grid-template-columns:38.8fr 61.2fr;grid-template-areas:"a a" "r b" "r c";gap:10px}.yplay{transform:scale(.75)}}
+
+/* ---- strip header + bubble folders ---- */
+#welcome{padding:0!important;height:auto!important;min-height:0!important;border-bottom:1px solid #2F2B28}
+#welcome .wmeta{display:none!important}
+.whero{display:flex!important;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 40px;padding:30px var(--pad) 26px!important}
+.wtext{display:flex!important;flex-wrap:wrap;align-items:flex-end;gap:10px 34px;flex:1 1 auto!important}
+.ftitle{font-size:clamp(40px,4.6vw,64px)!important;line-height:.9!important;white-space:nowrap}
+.ftitle br{display:none}
+.wsub{margin:0 0 4px!important;font-size:clamp(16px,1.35vw,19px)!important}
+.explore{margin:0 0 6px!important}
+.wstamp{order:3;margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8E8983;text-align:right;line-height:1.7;margin-bottom:6px}
+#stories{padding:34px var(--pad) 64px!important}
+#stories .chead{margin-bottom:22px!important}
+.folders{gap:30px 22px!important}
+.folder{padding:10px 10px 14px;border-radius:20px;border:1px solid rgba(247,243,234,.16);background:rgba(247,243,234,.035);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s,background .45s;animation:bob 7s ease-in-out infinite;animation-delay:calc(var(--i,0) * -0.9s)}
+.fimg{border-radius:13px}
+.fcap{padding:0 4px}
+.folder:hover,.folder:focus-visible{transform:translateY(-7px) scale(1.012);border-color:rgba(233,184,156,.55);background:rgba(247,243,234,.06);box-shadow:0 18px 40px rgba(0,0,0,.28);animation-play-state:paused}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@media (prefers-reduced-motion:reduce){.folder{animation:none}}
+.fbreak{display:none}@media (max-width:560px){.fbreak{display:block;flex-basis:100%;height:0}}
+@media (max-width:1100px) and (min-width:761px){.wstamp{display:none}}
+@media (max-width:760px){.whero{padding:22px var(--pad) 20px!important}.wstamp{text-align:left;order:0;margin-left:0}.wtext{gap:8px 20px}.folder{padding:7px 7px 11px;border-radius:16px}.fimg{border-radius:10px}}
 </style>
 </head>
 <body>
@@ -521,12 +543,11 @@ footer h2{font-family:Anton,sans-serif;text-transform:uppercase;font-weight:400}
   <div class="wmeta mono fadeup d3"><span>Portfolio · UNICEF LTA · Req 597182</span><span>December 2026</span><b>Krystallenia Batziou</b></div>
   <div class="layer" id="floats"></div>
   <div class="whero">
-  <div class="spot" id="spot"><div class="clip"><img src="img/dalaa-dalaabychristie-0071.jpg" width="2000" height="1333" alt="A girl on a swing at the DaLaa volunteer community, Thailand"></div><span class="lbl mono fadeup d4">Cover · DaLaa volunteer community, Thailand</span></div>
   <div class="wtext">
-    <h1 class="wtitle ftitle">FIELD<br>NOTES</h1>
+    <h1 class="wtitle ftitle">FIELD NOTES</h1>
     <p class="wsub">Work &amp; Personal projects portfolio<br>by Krystallenia Batziou</p>
-    <a class="explore caps" href="#stories"><i>↓</i>All projects</a>
   </div>
+  <div class="wstamp">Portfolio · UNICEF LTA · Req 597182<br>December 2026</div>
   </div>
 </section>
 
@@ -622,14 +643,16 @@ const SIZES = [250, 310, 220, 280, 330, 240, 300, 230];
 STORIES.forEach((s, i) => {
   const c = document.createElement('button'); c.className = 'folder'; c.dataset.id = s.id;
   const cv = s.data.cover, r = cv.w / cv.h;
-  c.style.setProperty('--r', r.toFixed(3));
+  c.style.setProperty('--r', r.toFixed(3)); c.style.setProperty('--i', i);
   c.innerHTML = '<span class="fimg"><img src="'+(cv.u||'thumb/'+cv.f)+'" alt="" loading="lazy"></span><span class="fcap mono"><span>['+s.num+']</span><b>'+esc(s.name)+'</b><span>'+esc(s.where)+'</span></span>';
   c.addEventListener('click', () => openStory(s.id));
+  const nx = STORIES[i+1], pv = STORIES[i-1], isV = x => x && x.data.cover.h > x.data.cover.w;
+  if (isV(s) && isV(nx) && !isV(pv)) { const br = document.createElement('i'); br.className = 'fbreak'; track.appendChild(br); }
   track.appendChild(c);
 });
 /* ---------- motion: one smooth loop ---------- */
 const M = { x:.5, y:.5, tx:.5, ty:.5, cx:innerWidth/2, cy:innerHeight/2, px:.15, tpx:.15 };
-const spot = $('#spot'), cur = $('#cur');
+const spot = document.createElement('div'), cur = $('#cur');
 const fine = matchMedia('(pointer:fine)').matches;
 window.addEventListener('pointermove', (e) => {
   M.tx = e.clientX / innerWidth; M.ty = e.clientY / innerHeight;
